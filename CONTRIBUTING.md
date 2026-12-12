@@ -1,26 +1,31 @@
-# Contributing
+# How to add a project
 
-Thanks for helping! New entries are very welcome.
+Thanks for helping out! Here's everything you need to know.
 
-## What belongs here
+## What we're looking for
 
-- A real `AGENTS.md` or `CLAUDE.md` (or a file they import) in a **public, actively maintained** open source project.
-- The file should have real content: commands, conventions or architecture notes. Skip one-line pointers and generated boilerplate.
-- Prefer projects that are widely used or whose file is especially good to learn from.
+A good entry is:
 
-## How to add an entry
+- **Real.** A public project that people actually use and that's still active.
+- **Useful.** The file explains how to set up, test or work on the project. One-line files that only point somewhere else don't count.
 
-1. Pick the right language section and keep it in alphabetical order (case-insensitive).
-2. Use this format:
+## How to add one (the easy way)
+
+1. Open [README.md](README.md) and tap the ✏️ pencil icon to edit.
+2. Find the right language section.
+3. Add your line in alphabetical order, like this:
 
    ```
-   - [owner/repo](https://github.com/owner/repo/blob/BRANCH/AGENTS.md) - `AGENTS.md`, N lines. Covers: Section · Section · Section.
+   - [owner/repo](https://github.com/owner/repo/blob/main/AGENTS.md) - 🟡 medium, 120 lines. Talks about: Setup · Testing · Code style.
    ```
 
-   Then add one short sentence if something about the file stands out.
-3. Link to the file on the default branch, not to a commit.
-4. One project per pull request makes review quick.
+   Size guide: 🟢 short is under 60 lines, 🟡 medium is 60 to 200, 🔴 long is over 200.
+4. Tap **Propose changes**, then **Create pull request**. Done!
 
-## Other improvements
+## Even easier
 
-New patterns for the "Patterns worth copying" section, fixes to outdated line counts and new sections are all welcome. Open an issue if you're unsure.
+Don't want to edit anything? [Open an issue](https://github.com/sagafm29-star/awesome-agents-md/issues/new/choose) with the link and we'll add it for you.
+
+## Other ideas welcome
+
+Spotted a new trick for the "Handy tricks" section, a broken link or a typo? Pull requests and issues for those are welcome too.

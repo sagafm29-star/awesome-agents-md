@@ -1,5 +1,5 @@
 name: Suggest a project
-description: Suggest a project with a good AGENTS.md or CLAUDE.md
+description: Know a great AGENTS.md or CLAUDE.md? Share the link here.
 labels: [suggestion]
 body:
   - type: input
@@ -12,4 +12,4 @@ body:
   - type: textarea
     id: why
     attributes:
-      label: What makes it worth including?
+      label: Why do you like it? (optional)
