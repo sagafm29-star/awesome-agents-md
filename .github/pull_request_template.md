@@ -1,0 +1,3 @@
+- [ ] The link goes to a real `AGENTS.md`/`CLAUDE.md` with real content, on the default branch
+- [ ] The entry follows the format in CONTRIBUTING.md
+- [ ] It's in the right section, in alphabetical order
