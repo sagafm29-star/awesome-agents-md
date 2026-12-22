@@ -15,7 +15,7 @@ into a sky pillar, shockwaves and a ring of erupting crystals.
 
 The effect plays on the ground under the small cyan `Origin` pad, so move the model to move the effect.
 
-If only particles show up, turn on **Experience Settings > Security > Allow Mesh / Image APIs** and press Play again.
+If only particles show up, read the warning in the Output window. If it is about permissions, turn on **Experience Settings > Security > Allow Mesh / Image APIs** and press Play again.
 
 Attributes on the model:
 
@@ -65,4 +65,12 @@ in a Folder named `UploadedMeshes` inside the `SingularityNova` module. Keep the
 blender -b --factory-startup -P source/build_scene.py -- SingularityNova.blend
 mkdir -p build && blender -b SingularityNova.blend -P source/export_roblox.py -- build
 lune run source/pack.luau build/data.json SingularityNova.rbxm
+lune run source/make_place.luau SingularityNova.rbxm SingularityNova_Demo.rbxl
+```
+
+If you only changed the scripts in `source/roblox/`, you don't need Blender:
+
+```bash
+lune run source/update_scripts.luau SingularityNova.rbxm
+lune run source/make_place.luau SingularityNova.rbxm SingularityNova_Demo.rbxl
 ```

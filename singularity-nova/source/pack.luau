@@ -44,6 +44,7 @@ for _, n in names do
 	size += #m.b
 end
 flush()
+folder:SetAttribute("MeshModules", index)
 for _, m in folder:GetChildren() do assert(#m.Source < 199000, m.Name .. " exceeds the script size limit"); print(m.Name, #m.Source) end
 fs.writeFile(process.args[2], roblox.serializeModel({ model }))
 print("wrote", process.args[2])

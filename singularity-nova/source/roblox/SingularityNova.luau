@@ -113,11 +113,11 @@ local function getContent(name: string): Content
 		content = custom.MeshContent
 	else
 		local source = nil
-		for _, module in Data:GetChildren() do
-			if module:IsA("ModuleScript") and string.find(module.Name, "^Meshes") then
-				source = source or (require(module) :: any)[name]
-			end
+		-- the modules are large and can replicate after this script starts, so wait for each one
+		for i = 1, Data:GetAttribute("MeshModules") :: number do
+			source = source or (require(Data:WaitForChild("Meshes" .. i)) :: any)[name]
 		end
+		assert(source, "no mesh data for " .. name)
 		content = Content.fromObject(buildMesh(source))
 	end
 	meshContent[name] = content
@@ -151,22 +151,23 @@ local function buildSet(): PartSet
 	for i, item in items do
 		task.spawn(function()
 			local ok, result = pcall(function(): MeshPart
-				return AssetService:CreateMeshPartAsync(getContent(item.mesh), {
+				local part = AssetService:CreateMeshPartAsync(getContent(item.mesh), {
 					CollisionFidelity = Enum.CollisionFidelity.Box,
 					RenderFidelity = Enum.RenderFidelity.Precise,
 				})
+				style(part, item.material)
+				part.Name = item.mesh
+				part.Parent = folder
+				return part
 			end)
 			if ok then
-				style(result, item.material)
-				result.Name = item.mesh
-				result.Parent = folder
 				parts[i] = result
 			elseif not warned then
 				warned = true
 				warn(
-					"[SingularityNova] Could not build the Blender meshes, so only particles will show. "
-						.. "Turn on Experience Settings > Security > Allow Mesh / Image APIs. Reason: "
+					"[SingularityNova] Could not build some Blender meshes, so parts of the effect are missing. Reason: "
 						.. tostring(result)
+						.. " (If this is about permissions, turn on Experience Settings > Security > Allow Mesh / Image APIs.)"
 				)
 			end
 			pending -= 1
