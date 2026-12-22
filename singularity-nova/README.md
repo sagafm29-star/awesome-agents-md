@@ -6,6 +6,8 @@ into a sky pillar, shockwaves and a ring of erupting crystals.
 
 ## Put it in Roblox Studio
 
+**Quickest:** open `SingularityNova_Demo.rbxl` in Studio and press **Play**. To add the effect to your own place:
+
 1. Open a place (a Baseplate works well).
 2. In the Explorer, right-click **Workspace**, choose **Insert > Import Roblox Model** (or **Insert from File**), and pick `SingularityNova.rbxm`.
    Dragging the file into the viewport also works.
@@ -50,6 +52,7 @@ in a Folder named `UploadedMeshes` inside the `SingularityNova` module. Keep the
 | File | |
 |---|---|
 | `SingularityNova.rbxm` | The Roblox model |
+| `SingularityNova_Demo.rbxl` | A ready-to-play place with the effect in it |
 | `SingularityNova.blend` | Blender 4.5 scene (camera, lights, 610 animated objects) |
 | `SingularityNova.mp4` | Blender render |
 | `SingularityNova.ogg` | Synced sound |
